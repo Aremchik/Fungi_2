@@ -1,0 +1,234 @@
+.fungi_info_block {
+  padding: 45px 0 0;
+  position: relative;
+  flex: 1;
+  max-width: 705px;
+  height: auto; 
+  min-height: 719px;
+}
+
+.fungi_info_area {
+  background: white;
+  border-radius: 25px;
+  box-sizing: border-box;
+  filter: drop-shadow(5.95px 35px 18px rgba(229, 229, 229, 0.7));
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  height: auto; 
+  min-height: 600px; 
+}
+
+.fungi_image {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f8f8f8;
+  margin-bottom: 20px;
+  flex-shrink: 0; 
+}
+
+.fungi_image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.fungi_title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #323142;
+  text-align: center;
+  font-family: 'Raleway', sans-serif;
+  line-height: 1.4;
+  margin-bottom: 20px;
+  flex-shrink: 0; 
+}
+
+.fungi_title strong {
+  font-weight: 700;
+}
+
+.fungi_info_content {
+  flex: 1; 
+  display: flex;
+  flex-direction: column;
+}
+
+.info_section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1; 
+
+  overflow: visible;
+  min-height: auto;
+}
+
+.info_item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.info_label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #323142;
+  font-family: 'Raleway', sans-serif;
+}
+
+.info_value {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.4;
+  font-family: Arial, sans-serif;
+}
+
+.show_more_container {
+  margin-top: 20px;
+  padding-top: 15px;
+  display: flex;
+  justify-content: center;
+  flex-shrink: 0; 
+}
+
+.show_more_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: #FFF4E3;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #323142;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Raleway', sans-serif;
+  min-width: 160px;
+}
+
+.show_more_btn:hover {
+  background: #FFE8C4;
+  transform: translateY(-2px);
+}
+
+.arrow_down {
+  transform: rotate(0deg);
+  transition: transform 0.3s ease;
+}
+
+.arrow_up {
+  transform: rotate(180deg);
+  transition: transform 0.3s ease;
+}
+
+.show_more_btn img {
+  width: 16px;
+  height: 16px;
+}
+
+.fungi_image_slider {
+  position: relative;
+  width: 100%;
+  height: 240px;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #f8f8f8;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fungi_image_slider img.fungi_image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s ease;
+}
+
+.slider_arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.8);
+  border: none;
+  font-size: 30px;
+  color: #333;
+  padding: 6px 12px;
+  cursor: pointer;
+  border-radius: 50%;
+  transition: background 0.3s;
+  z-index: 2;
+}
+
+.slider_arrow:hover {
+  background: rgba(255, 255, 255, 1);
+}
+
+.slider_arrow.left {
+  left: 10px;
+}
+
+.slider_arrow.right {
+  right: 10px;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1400px) {
+  .fungi_info_block {
+    min-height: 650px;
+  }
+}
+
+@media (max-width: 900px) {
+  .fungi_info_area {
+    padding: 20px;
+  }
+  
+  .fungi_image {
+    height: 180px;
+  }
+}
+
+@media (max-width: 600px) {
+  .fungi_info_block {
+    min-height: 500px;
+    padding: 30px 0 0;
+  }
+  
+  .fungi_image {
+    height: 150px;
+  }
+  
+  .fungi_title {
+    font-size: 16px;
+  }
+  
+  .info_label,
+  .info_value {
+    font-size: 13px;
+  }
+  
+  .show_more_btn {
+    padding: 10px 16px;
+    font-size: 13px;
+    min-width: 140px;
+  }
+}
