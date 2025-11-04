@@ -1,234 +1,176 @@
-.fungi_info_block {
-  padding: 45px 0 0;
-  position: relative;
-  flex: 1;
-  max-width: 705px;
-  height: auto; 
-  min-height: 719px;
+.fungi-info {
+    flex: 1;
+    max-width: 705px;
+    padding-top: 45px;
+    position: relative;
+    min-height: 719px;
+    animation: fadeIn 0.5s ease-out;
 }
 
-.fungi_info_area {
-  background: white;
-  border-radius: 25px;
-  box-sizing: border-box;
-  filter: drop-shadow(5.95px 35px 18px rgba(229, 229, 229, 0.7));
-  display: flex;
-  flex-direction: column;
-  padding: 28px;
-  height: auto; 
-  min-height: 600px; 
+.fungi-info__area {
+    background: #fff;
+    border-radius: 25px;
+    box-sizing: border-box;
+    filter: drop-shadow(5.95px 35px 18px rgba(229, 229, 229, 0.7));
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    min-height: 664px;
 }
 
-.fungi_image {
-  width: 100%;
-  height: 200px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 15px;
-  overflow: hidden;
-  background: #f8f8f8;
-  margin-bottom: 20px;
-  flex-shrink: 0; 
+.fungi-info__slider {
+    position: relative;
+    width: 100%;
+    height: 460px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: #f8f8f8;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
-.fungi_image img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-.fungi_title {
-  font-size: 18px;
-  font-weight: 600;
-  color: #323142;
-  text-align: center;
-  font-family: 'Raleway', sans-serif;
-  line-height: 1.4;
-  margin-bottom: 20px;
-  flex-shrink: 0; 
+.fungi-info__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 0.4s ease;
 }
 
-.fungi_title strong {
-  font-weight: 700;
+.slider__arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 46px;
+    width: 46px;
+    background: rgba(255, 255, 255, 0.8);
+    border: none;
+    border-radius: 15px;
+    font-size: 30px;
+    color: #333;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    z-index: 2;
 }
 
-.fungi_info_content {
-  flex: 1; 
-  display: flex;
-  flex-direction: column;
+.slider__arrow:hover {
+    background: rgba(255, 255, 255, 1);
 }
 
-.info_section {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1; 
-
-  overflow: visible;
-  min-height: auto;
+.slider__arrow--left {
+    left: 10px;
 }
 
-.info_item {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+.slider__arrow--right {
+    right: 10px;
 }
 
-.info_label {
-  font-size: 14px;
-  font-weight: 600;
-  color: #323142;
-  font-family: 'Raleway', sans-serif;
+.fungi-info__title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #323142;
+    line-height: 1.4;
+    margin-bottom: 20px;
 }
 
-.info_value {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.4;
-  font-family: Arial, sans-serif;
+.fungi-info__title strong {
+    font-weight: 700;
 }
 
-.show_more_container {
-  margin-top: 20px;
-  padding-top: 15px;
-  display: flex;
-  justify-content: center;
-  flex-shrink: 0; 
+.fungi-info__content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
 }
 
-.show_more_btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: #FFF4E3;
-  border: none;
-  border-radius: 10px;
-  padding: 12px 20px;
-  font-size: 14px;
-  font-weight: 600;
-  color: #323142;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  font-family: 'Raleway', sans-serif;
-  min-width: 160px;
+.fungi-info__item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
 }
 
-.show_more_btn:hover {
-  background: #FFE8C4;
-  transform: translateY(-2px);
+.fungi-info__label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #323142;
+    position: relative;
 }
 
-.arrow_down {
-  transform: rotate(0deg);
-  transition: transform 0.3s ease;
+.fungi-info__label::before {
+    content: '•';
+    color: #323142;
+    font-weight: bold;
+    margin-right: 8px;
 }
 
-.arrow_up {
-  transform: rotate(180deg);
-  transition: transform 0.3s ease;
+.fungi-info__value {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.4;
+    margin-left: 12px;
 }
 
-.show_more_btn img {
-  width: 16px;
-  height: 16px;
+.fungi-info__more {
+    display: flex;
+    justify-content: flex-end;
+    width: 100%;
+    margin-top: 20px;
 }
 
-.fungi_image_slider {
-  position: relative;
-  width: 100%;
-  height: 240px;
-  border-radius: 15px;
-  overflow: hidden;
-  background: #f8f8f8;
-  margin-bottom: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.fungi-info__more-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    font-weight: 600;
+    color: #323142;
+    cursor: pointer;
+    transition: transform 0.3s ease;
 }
 
-.fungi_image_slider img.fungi_image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: opacity 0.4s ease;
+.fungi-info__more-btn:hover {
+    transform: translateY(-2px);
 }
 
-.slider_arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.8);
-  border: none;
-  font-size: 30px;
-  color: #333;
-  padding: 6px 12px;
-  cursor: pointer;
-  border-radius: 50%;
-  transition: background 0.3s;
-  z-index: 2;
+.fungi-info__arrow {
+    width: 16px;
+    height: 16px;
+    transition: transform 0.3s ease;
 }
 
-.slider_arrow:hover {
-  background: rgba(255, 255, 255, 1);
+.fungi-info__arrow--up {
+    transform: rotate(180deg);
 }
 
-.slider_arrow.left {
-  left: 10px;
+.fungi-info__arrow--down {
+    transform: rotate(0deg);
 }
 
-.slider_arrow.right {
-  right: 10px;
+.fungi-info__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin: auto;
+    gap: 16px;
+    height: 100%;
+    color: #666;
+    font-size: 18px;
+    font-weight: bold;
 }
-
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@media (max-width: 1400px) {
-  .fungi_info_block {
-    min-height: 650px;
-  }
-}
-
-@media (max-width: 900px) {
-  .fungi_info_area {
-    padding: 20px;
-  }
-  
-  .fungi_image {
-    height: 180px;
-  }
-}
-
-@media (max-width: 600px) {
-  .fungi_info_block {
-    min-height: 500px;
-    padding: 30px 0 0;
-  }
-  
-  .fungi_image {
-    height: 150px;
-  }
-  
-  .fungi_title {
-    font-size: 16px;
-  }
-  
-  .info_label,
-  .info_value {
-    font-size: 13px;
-  }
-  
-  .show_more_btn {
-    padding: 10px 16px;
-    font-size: 13px;
-    min-width: 140px;
-  }
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

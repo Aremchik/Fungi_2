@@ -1,18 +1,19 @@
-.photo_input_block {
-    padding: 45px 0 0;
-    position: relative;
+.photo-input {
     flex: 1;
     max-width: 705px;
     height: 719px;
+    padding-top: 45px;
+    position: relative;
+    animation: fadeIn 0.5s ease-out 0.1s both;
 }
 
-.photo_input_block .block_content {
+.photo-input__content {
     height: 100%;
     display: flex;
     flex-direction: column;
 }
 
-.photo_input_block .block_header {
+.photo-input__header {
     display: flex;
     align-items: center;
     gap: 8px;
@@ -20,130 +21,36 @@
     padding: 0 28px;
 }
 
-.photo_input_block .header_icon {
+.photo-input__icon {
     width: 8px;
     height: 25px;
-    background: #FFE8C4;
+    background: #ffe8c4;
     border-radius: 4px;
 }
 
-.photo_input_block .block_header h3 {
+.photo-input__header h3 {
     font-size: 18px;
     font-weight: 600;
     color: #323142;
     margin: 0;
-    font-family: 'Raleway';
+    font-family: 'Raleway', sans-serif;
 }
 
-.image_preview {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.preview_image {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  border-radius: 15px;
-}
-
-.clear_button {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  width: 30px;
-  height: 30px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.8);
-  color: #333;
-  font-size: 20px;
-  font-weight: bold;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s ease;
-}
-
-.clear_button:hover {
-  background: rgba(255, 255, 255, 1);
-  transform: scale(1.1);
-}
-
-.classify_btn {
+.photo-input__area {
+    background: #fff;
+    border-radius: 25px;
+    box-sizing: border-box;
+    filter: drop-shadow(5.95px 35px 18px rgba(229, 229, 229, 0.7));
+    flex-grow: 1;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    margin-top: 20px;
-    height: 70px;
-    width: 100%;
-    padding: 0 20px;
-    border: none;
-    border-radius: 15px;
-    font-family: Raleway, sans-serif;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    background: #FFE8C4;
-    color: #323142;
-    filter: drop-shadow(0px 4px 2px rgba(229, 229, 229, 0.7));
+    justify-content: space-between;
+    gap: 40px;
+    padding: 28px;
 }
 
-.classify_btn h3 {
-    color: #323142;
-    font-size: 18px;
-    font-weight: bold;
-    padding: 0;
-    margin: 0;
-    transition: color 0.3s ease;
-}
-
-.classify_btn:hover {
-    transform: translateY(-2px);
-    filter: drop-shadow(0px 6px 4px rgba(229, 229, 229, 0.8));
-    background: #FFD699;
-}
-
-.classify_btn:hover h3 {
-    color: #000000;
-}
-
-.classify_btn:active {
-    transform: translateY(0);
-}
-
-.classify_btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-    transform: none;
-}
-
-.classify_btn:disabled:hover {
-    transform: none;
-    filter: drop-shadow(0px 4px 2px rgba(229, 229, 229, 0.7));
-    background: #FFE8C4;
-}
-
-.photo_input_block .input_area {
-  background: white;
-  border-radius: 25px;
-  box-sizing: border-box;
-  filter: drop-shadow(5.95px 35px 18px rgba(229, 229, 229, 0.7));
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between; 
-  gap: 40px;
-  padding: 28px 28px; 
-  position: relative;
-}
-
-.photo_input_block .input_empty {
+.photo-input__empty {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -153,27 +60,66 @@
     margin: auto;
 }
 
-.photo_input_block .input_empty img {
+.photo-input__empty img {
     width: 48px;
     height: 48px;
-    display: block;
 }
 
-.photo_input_block .input_empty div {
+.photo-input__empty div {
     font-size: 18px;
     color: #666;
     font-weight: bold;
-    font-family: Raleway, sans-serif;
+    font-family: 'Raleway', sans-serif;
 }
 
-.photo_input_block .input_buttons {
+.photo-input__preview {
+    position: relative;
+    width: 100%;
+    max-height: 400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-input__image {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+.photo-input__clear {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.8);
+    color: #333;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.photo-input__clear:hover {
+    background: #fff;
+    transform: scale(1.1);
+}
+
+.photo-input__buttons {
     display: flex;
     gap: 15px;
     width: 100%;
     justify-content: center;
 }
 
-.photo_input_block .input_btn {
+.photo-input__btn {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -185,86 +131,83 @@
     border-radius: 15px;
     font-size: 18px;
     font-weight: bold;
-    font-family: Raleway, sans-serif;
+    font-family: 'Raleway', sans-serif;
     cursor: pointer;
     transition: all 0.3s ease;
-    background: #FFF4E3;
+    background: #fff4e3;
     color: #323142;
     filter: drop-shadow(0px 4px 2px rgba(229, 229, 229, 0.7));
-    min-width: 120px;
 }
 
-.photo_input_block .input_btn img {
+.photo-input__btn img {
     width: 20px;
     height: 20px;
     object-fit: contain;
 }
 
-.photo_input_block .input_btn:hover {
+.photo-input__btn:hover {
     transform: translateY(-2px);
     filter: drop-shadow(0px 6px 4px rgba(229, 229, 229, 0.8));
-    background: #FFE8C4;
+    background: #ffe8c4;
 }
 
-.photo_input_block .input_btn:active {
+.photo-input__btn:active {
     transform: translateY(0);
 }
 
-.photo_input_block .input_btn:disabled {
+.photo-input__btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
     transform: none;
 }
 
-.photo_input_block .input_btn:disabled:hover {
-    transform: none;
+.classify-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    height: 70px;
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    font-family: 'Raleway', sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: #ffe8c4;
+    color: #323142;
     filter: drop-shadow(0px 4px 2px rgba(229, 229, 229, 0.7));
 }
 
-/* Анимации для ImageUploader */
-.photo_input_block {
-    animation: fadeIn 0.5s ease-out 0.1s both;
+.classify-btn h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0;
+    transition: color 0.3s ease;
 }
 
-/* Адаптивность для ImageUploader */
-@media (max-width: 1400px) {
-    .photo_input_block {
-        max-width: calc(50% - 15px);
-        min-width: 400px;
-        height: 650px;
-    }
+.classify-btn:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0px 6px 4px rgba(229, 229, 229, 0.8));
+    background: #ffd699;
 }
 
-@media (max-width: 900px) {
-    .photo_input_block {
-        max-width: 100%;
-        min-width: auto;
-        width: 100%;
-    }
+.classify-btn:hover h3 {
+    color: #000;
 }
 
-@media (max-width: 600px) {
-    .photo_input_block {
-        height: 500px;
-        padding: 30px 0 0;
+.classify-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
     }
-    
-    .photo_input_block .block_header {
-        padding: 0 20px;
-        margin-bottom: 20px;
-    }
-    
-    .photo_input_block .input_area {
-        padding: 0 20px;
-        gap: 25px;
-    }
-    
-    .photo_input_block .input_buttons {
-        max-width: 250px;
-    }
-    
-    .photo_input_block .input_btn {
-        height: 60px;
-        font-size: 14px;
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }
